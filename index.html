@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía - Búsqueda en Bases de Datos Científicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --upao-blue: #003DA5;
+    --upao-orange: #F5821F;
+    --scopus-orange: #E9500F;
+    --bg: #F0F4FF;
+    --white: #FFFFFF;
+    --text-dark: #0A1628;
+    --text-mid: #344767;
+    --text-light: #6B7C93;
+    --step-1: #003DA5;
+    --step-2: #0056C7;
+    --step-3: #E9500F;
+    --step-4: #1E7F4E;
+    --step-5: #7B2D8B;
+    --step-6: #C0392B;
+    --badge-green: #1E7F4E;
+    --badge-blue: #003DA5;
+    --border: #D6E0F5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--upao-blue);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(245,130,31,0.15);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 60px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .upao-badge {
+    background: var(--upao-orange);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    text-transform: uppercase;
+  }
+  .session-badge {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 30px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: #fff;
+    margin-top: 20px;
+    line-height: 1.2;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 span { color: var(--upao-orange); }
+  .header-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+  }
+  .meta-pill .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--upao-orange);
+    flex-shrink: 0;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--upao-blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ROUTE STEPS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 640px) {
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .step-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 18px;
+    border: 1.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+  .step-card:nth-child(1) { animation-delay: 0.05s; }
+  .step-card:nth-child(2) { animation-delay: 0.1s; }
+  .step-card:nth-child(3) { animation-delay: 0.15s; }
+  .step-card:nth-child(4) { animation-delay: 0.2s; }
+  .step-card:nth-child(5) { animation-delay: 0.25s; }
+  .step-card:nth-child(6) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 14px 14px 0 0;
+  }
+  .step-card:nth-child(1)::before { background: var(--step-1); }
+  .step-card:nth-child(2)::before { background: var(--step-2); }
+  .step-card:nth-child(3)::before { background: var(--step-3); }
+  .step-card:nth-child(4)::before { background: var(--step-4); }
+  .step-card:nth-child(5)::before { background: var(--step-5); }
+  .step-card:nth-child(6)::before { background: var(--step-6); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.5;
+  }
+  .step-card:nth-child(1) .step-num { color: var(--step-1); }
+  .step-card:nth-child(2) .step-num { color: var(--step-2); }
+  .step-card:nth-child(3) .step-num { color: var(--step-3); }
+  .step-card:nth-child(4) .step-num { color: var(--step-4); }
+  .step-card:nth-child(5) .step-num { color: var(--step-5); }
+  .step-card:nth-child(6) .step-num { color: var(--step-6); }
+
+  .step-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .step-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .step-desc {
+    font-size: 12.5px;
+    color: var(--text-light);
+    line-height: 1.55;
+  }
+  .step-tag {
+    display: inline-block;
+    background: #EEF2FF;
+    color: var(--upao-blue);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* FILTERS BOX */
+  .filters-box {
+    background: linear-gradient(135deg, #003DA5 0%, #0056C7 100%);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .filters-box .label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .filter-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  .filter-chip {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .filter-chip .chip-icon { font-size: 16px; }
+  .filter-chip strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    opacity: 0.65;
+    margin-right: 2px;
+    font-weight: 600;
+  }
+
+  /* ARTICLES */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 640px) {
+    .articles-grid { grid-template-columns: 1fr; }
+  }
+
+  .article-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+  .article-card:nth-child(1) { animation-delay: 0.35s; }
+  .article-card:nth-child(2) { animation-delay: 0.45s; }
+
+  .article-header {
+    background: linear-gradient(135deg, #E9500F 0%, #F5821F 100%);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .article-header .result-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+  .article-header .platform {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .article-body { padding: 18px; }
+  .article-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .article-authors {
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .meta-item {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .meta-item .meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 3px;
+  }
+  .meta-item .meta-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .badges-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge.pdf { background: #FFF0EB; color: #C0392B; border: 1.5px solid #FAC8B9; }
+  .badge.english { background: #EBF5FF; color: #003DA5; border: 1.5px solid #B9D7FA; }
+  .badge.year { background: #EDFAF3; color: #1E7F4E; border: 1.5px solid #A8E6C0; }
+  .badge.indexed { background: #FFF8EB; color: #946000; border: 1.5px solid #FAE0A0; }
+
+  .doi-box {
+    background: #F8F9FC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--text-light);
+    word-break: break-all;
+  }
+  .doi-box span { color: var(--upao-blue); font-weight: 600; }
+
+  /* SEARCH QUERY BOX */
+  .query-box {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .query-icon {
+    width: 44px; height: 44px;
+    background: #E9500F;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .query-content { flex: 1; }
+  .query-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .query-text {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: #F0F4FF;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--upao-blue);
+    border: 1px solid #D6E0F5;
+    line-height: 1.6;
+  }
+  .query-text .op { color: #E9500F; font-weight: bold; }
+  .query-text .field { color: #1E7F4E; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--text-dark);
+    border-radius: 14px;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-left {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .footer-left strong {
+    color: rgba(255,255,255,0.85);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+  }
+  .footer-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .footer-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* CONNECTOR ARROWS */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: -6px 0 10px;
+    color: var(--upao-blue);
+    font-size: 18px;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="upao-badge">UPAO · Biblioteca Virtual</div>
+      <div class="session-badge">Sesión 03 · Búsqueda Avanzada</div>
+    </div>
+    <h1>Ruta de Búsqueda en <span>Bases de Datos Científicas</span></h1>
+    <p class="header-sub">Tema: Inteligencia Artificial aplicada a la Ingeniería · Base de datos: Scopus (Elsevier)</p>
+    <div class="header-meta">
+      <div class="meta-pill"><span class="dot"></span> Idioma: Inglés</div>
+      <div class="meta-pill"><span class="dot"></span> Formato: PDF</div>
+      <div class="meta-pill"><span class="dot"></span> Período: 2021 – 2026</div>
+      <div class="meta-pill"><span class="dot"></span> Revisado por pares</div>
+    </div>
+  </div>
+
+  <!-- ROUTE STEPS -->
+  <div class="section-title">Ruta paso a paso</div>
+  <div class="steps-grid">
+
+    <div class="step-card">
+      <div class="step-num">Paso 01</div>
+      <span class="step-icon">🎓</span>
+      <div class="step-name">Ingresar al Campus UPAO</div>
+      <div class="step-desc">Acceder al portal institucional con el correo organizacional <em>@upao.edu.pe</em> desde cualquier navegador.</div>
+      <span class="step-tag">campus.upao.edu.pe</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">Paso 02</div>
+      <span class="step-icon">📚</span>
+      <div class="step-name">Ir a la Biblioteca Virtual</div>
+      <div class="step-desc">En el campus, buscar la sección <em>Recursos Académicos → Biblioteca Virtual</em> y hacer clic para acceder.</div>
+      <span class="step-tag">Recursos Digitales UPAO</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">Paso 03</div>
+      <span class="step-icon">🔬</span>
+      <div class="step-name">Seleccionar Scopus</div>
+      <div class="step-desc">Entre las plataformas disponibles (Scopus, ScienceDirect, Web of Science…), seleccionar <strong>Scopus</strong> de Elsevier e iniciar sesión con el correo universitario.</div>
+      <span class="step-tag">scopus.com · Elsevier</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">Paso 04</div>
+      <span class="step-icon">🔍</span>
+      <div class="step-name">Búsqueda Avanzada</div>
+      <div class="step-desc">Usar la opción <em>"Advanced Search"</em> de Scopus para ingresar operadores booleanos y combinar términos: <strong>TITLE-ABS-KEY</strong> y operador <strong>AND</strong>.</div>
+      <span class="step-tag">Advanced Search</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">Paso 05</div>
+      <span class="step-icon">⚙️</span>
+      <div class="step-name">Aplicar Filtros</div>
+      <div class="step-desc">Filtrar resultados por: <strong>Años 2021–2026</strong>, idioma <strong>English</strong>, tipo de documento <strong>Article</strong>, y acceso a <strong>PDF</strong>.</div>
+      <span class="step-tag">Document type · Language · Year</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">Paso 06</div>
+      <span class="step-icon">📥</span>
+      <div class="step-name">Exportar a Zotero / Mendeley</div>
+      <div class="step-desc">Seleccionar los artículos elegidos, clic en <em>"Export"</em>, formato <strong>RIS</strong> o <strong>BibTeX</strong>, importar a Zotero o Mendeley para ver los metadatos completos.</div>
+      <span class="step-tag">Export → RIS / BibTeX</span>
+    </div>
+
+  </div>
+
+  <!-- SEARCH QUERY -->
+  <div class="section-title">Ecuación de búsqueda utilizada en Scopus</div>
+  <div class="query-box">
+    <div class="query-icon">🔎</div>
+    <div class="query-content">
+      <div class="query-label">Advanced Search · Scopus</div>
+      <div class="query-text">
+        <span class="field">TITLE-ABS-KEY</span>( "artificial intelligence" <span class="op">AND</span> "engineering" ) <span class="op">AND</span> <span class="field">PUBYEAR</span> &gt; 2020 <span class="op">AND</span> <span class="field">DOCTYPE</span>(ar) <span class="op">AND</span> <span class="field">LANGUAGE</span>(English)
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS APPLIED -->
+  <div class="section-title">Filtros aplicados</div>
+  <div class="filters-box">
+    <div class="label">Filtros ✓</div>
+    <div class="filter-chips">
+      <div class="filter-chip">
+        <span class="chip-icon">📅</span>
+        <strong>Año:</strong> 2021 – 2026
+      </div>
+      <div class="filter-chip">
+        <span class="chip-icon">🌐</span>
+        <strong>Idioma:</strong> English
+      </div>
+      <div class="filter-chip">
+        <span class="chip-icon">📄</span>
+        <strong>Formato:</strong> PDF
+      </div>
+      <div class="filter-chip">
+        <span class="chip-icon">📋</span>
+        <strong>Tipo:</strong> Article (Journal)
+      </div>
+      <div class="filter-chip">
+        <span class="chip-icon">✅</span>
+        <strong>Revisión:</strong> Peer-reviewed
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLES -->
+  <div class="section-title">Resultados obtenidos — Metadatos verificados</div>
+  <div class="articles-grid">
+
+    <!-- ARTICLE 1 -->
+    <div class="article-card">
+      <div class="article-header">
+        <div class="result-label">Resultado #1</div>
+        <div class="platform">Scopus · ScienceDirect</div>
+      </div>
+      <div class="article-body">
+        <div class="article-title">Artificial intelligence and machine learning in mechanical engineering: Current trends and future prospects</div>
+        <div class="article-authors">Sharma, B. · Gupta, M. · Jeon, G. et al.</div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">Revista / Journal</div>
+            <div class="meta-val">Engineering Applications of Artificial Intelligence</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Editorial</div>
+            <div class="meta-val">Elsevier</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Volumen / Número</div>
+            <div class="meta-val">Vol. 142 · 2024</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Año de publicación</div>
+            <div class="meta-val">2024 ✓</div>
+          </div>
+        </div>
+        <div class="badges-row">
+          <div class="badge pdf">📄 PDF</div>
+          <div class="badge english">🌐 English</div>
+          <div class="badge year">📅 2024</div>
+          <div class="badge indexed">🔬 Scopus Q1</div>
+        </div>
+        <div class="doi-box"><span>DOI:</span> 10.1016/j.engappai.2024.109910</div>
+      </div>
+    </div>
+
+    <!-- ARTICLE 2 -->
+    <div class="article-card">
+      <div class="article-header">
+        <div class="result-label">Resultado #2</div>
+        <div class="platform">Scopus · ScienceDirect</div>
+      </div>
+      <div class="article-body">
+        <div class="article-title">Review of artificial intelligence applications in engineering design perspective</div>
+        <div class="article-authors">Yüksel, N. · Börklü, H.R. · Sezer, H.K. · Canyurt, O.E.</div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">Revista / Journal</div>
+            <div class="meta-val">Engineering Applications of Artificial Intelligence</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Editorial</div>
+            <div class="meta-val">Elsevier</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Volumen / Número</div>
+            <div class="meta-val">Vol. 118 · 2023</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Año de publicación</div>
+            <div class="meta-val">2023 ✓</div>
+          </div>
+        </div>
+        <div class="badges-row">
+          <div class="badge pdf">📄 PDF</div>
+          <div class="badge english">🌐 English</div>
+          <div class="badge year">📅 2023</div>
+          <div class="badge indexed">🔬 Scopus Q1</div>
+        </div>
+        <div class="doi-box"><span>DOI:</span> 10.1016/j.engappai.2022.105697</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong>Universidad Privada Antenor Orrego · UPAO</strong><br>
+      Herramientas para la Investigación Académica · Sesión 03<br>
+      Búsqueda avanzada en bases de datos de revistas científicas
+    </div>
+    <div class="footer-right">
+      <div class="footer-badge">📊 Scopus</div>
+      <div class="footer-badge">🔬 ScienceDirect</div>
+      <div class="footer-badge">📖 Elsevier</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
